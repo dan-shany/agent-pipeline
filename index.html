@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pages Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; font-family: system-ui, sans-serif; background: #101827; color: #e7eefb; }
+    main { width: min(100%, 520px); padding: clamp(24px, 5vw, 44px); border: 1px solid #35445c; border-radius: 24px; background: #1b2639; box-shadow: 0 24px 70px #080f1c66; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: #83e7b6; font-size: 14px; font-weight: 600; }
+    .status::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #65d8a2; }
+    h1 { margin: 20px 0 10px; font-size: clamp(30px, 6vw, 48px); letter-spacing: -.05em; }
+    p { line-height: 1.65; color: #b7c5d9; }
+    button { margin-top: 15px; border: 0; border-radius: 12px; padding: 13px 20px; font: inherit; font-weight: 650; color: #10291d; background: #83e7b6; cursor: pointer; }
+    button:hover { background: #a4f3cd; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    #result { margin-bottom: 0; min-height: 1.65em; color: #83e7b6; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status">HTML и CSS загружены</div>
+    <h1>Pages Test</h1>
+    <p>Тестовая статическая страница без сборки и внешних зависимостей.</p>
+    <button id="test" type="button">Проверить JavaScript</button>
+    <p id="result" aria-live="polite"></p>
+  </main>
+  <script>
+    document.querySelector('#test').addEventListener('click', () => {
+      document.querySelector('#result').textContent = 'JavaScript работает! ' + new Date().toLocaleTimeString('ru-RU');
+    });
+  </script>
+</body>
+</html>
